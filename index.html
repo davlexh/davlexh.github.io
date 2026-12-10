@@ -1,0 +1,91 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>davlexh</title>
+  <meta name="description" content="Personal site of davlexh: projects, notes and how to get in touch.">
+  <link rel="icon" href="data:image/svg+xml,<svg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 32 32'><rect width='32' height='32' rx='7' fill='%231D2B4F'/><text x='16' y='23' font-family='sans-serif' font-size='20' font-weight='700' fill='%23E9EEF2' text-anchor='middle'>d</text></svg>">
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Bricolage+Grotesque:opsz,wdth,wght@12..96,75..100,400..800&family=Instrument+Sans:ital,wght@0,400;0,600;1,400&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="style.css">
+</head>
+<body>
+  <a class="skip" href="#main">Skip to content</a>
+
+  <header class="top">
+    <nav aria-label="Main">
+      <a href="#work">Work</a>
+      <a href="#notes">Notes</a>
+      <a href="#contact">Contact</a>
+    </nav>
+  </header>
+
+  <main id="main">
+    <section class="hero" aria-labelledby="name">
+      <h1 id="name" class="wordmark" aria-label="davlexh">
+        <span>dav</span><span>lex</span><span>h</span>
+      </h1>
+      <p class="intro">
+        <!-- EDIT: one or two sentences about who you are and what you do. -->
+        I build things for the web and write down what I learn along the way.
+        This is where my projects, notes and contact details live.
+      </p>
+    </section>
+
+    <section id="work" class="block" aria-labelledby="work-h">
+      <h2 id="work-h">Work</h2>
+      <!-- EDIT: replace these with your real projects. -->
+      <ul class="rows">
+        <li>
+          <a href="https://github.com/davlexh">
+            <span class="row-title">Project one</span>
+            <span class="row-desc">What it does, in one plain sentence.</span>
+            <span class="row-meta">2026</span>
+          </a>
+        </li>
+        <li>
+          <a href="https://github.com/davlexh">
+            <span class="row-title">Project two</span>
+            <span class="row-desc">The problem it solves and who it's for.</span>
+            <span class="row-meta">2025</span>
+          </a>
+        </li>
+        <li>
+          <a href="https://github.com/davlexh">
+            <span class="row-title">This website</span>
+            <span class="row-desc">Plain HTML and CSS, hosted on GitHub Pages.</span>
+            <span class="row-meta">2026</span>
+          </a>
+        </li>
+      </ul>
+    </section>
+
+    <section id="notes" class="block" aria-labelledby="notes-h">
+      <h2 id="notes-h">Notes</h2>
+      <!-- EDIT: link to posts here, or remove this section. -->
+      <p class="empty">Nothing published yet. The first note is on its way.</p>
+    </section>
+
+    <section id="contact" class="block" aria-labelledby="contact-h">
+      <h2 id="contact-h">Contact</h2>
+      <div>
+        <p class="contact-lede">The quickest way to reach me is on GitHub.</p>
+        <ul class="links">
+          <li><a href="https://github.com/davlexh">GitHub</a></li>
+          <!-- EDIT: add more, e.g. <li><a href="mailto:you@example.com">Email</a></li> -->
+        </ul>
+      </div>
+    </section>
+  </main>
+
+  <footer class="foot">
+    <p>&copy; <span id="year">2026</span> davlexh</p>
+  </footer>
+
+  <script>
+    document.getElementById('year').textContent = new Date().getFullYear();
+  </script>
+</body>
+</html>
