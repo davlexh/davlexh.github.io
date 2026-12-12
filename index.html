@@ -1,91 +1,592 @@
 <!DOCTYPE html>
 <html lang="en">
 <head>
-  <meta charset="utf-8">
-  <meta name="viewport" content="width=device-width, initial-scale=1">
-  <title>davlexh</title>
-  <meta name="description" content="Personal site of davlexh: projects, notes and how to get in touch.">
-  <link rel="icon" href="data:image/svg+xml,<svg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 32 32'><rect width='32' height='32' rx='7' fill='%231D2B4F'/><text x='16' y='23' font-family='sans-serif' font-size='20' font-weight='700' fill='%23E9EEF2' text-anchor='middle'>d</text></svg>">
-  <link rel="preconnect" href="https://fonts.googleapis.com">
-  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-  <link href="https://fonts.googleapis.com/css2?family=Bricolage+Grotesque:opsz,wdth,wght@12..96,75..100,400..800&family=Instrument+Sans:ital,wght@0,400;0,600;1,400&display=swap" rel="stylesheet">
-  <link rel="stylesheet" href="style.css">
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<title>Audience Engine</title>
+<meta name="description" content="You built the audience. We build what they want to buy. Product partner for creators in any niche: $0 upfront, you keep 70% of every sale.">
+<meta name="theme-color" content="#131312">
+<link rel="icon" href="favicon.svg" type="image/svg+xml">
+<link rel="icon" href="favicon-32.png" sizes="32x32" type="image/png">
+<link rel="apple-touch-icon" href="apple-touch-icon.png">
+<link rel="canonical" href="https://davlexh.github.io/">
+<meta property="og:type" content="website">
+<meta property="og:site_name" content="Audience Engine">
+<meta property="og:title" content="Audience Engine: you built the audience, we build what they want to buy">
+<meta property="og:description" content="Product partner for creators in any niche. $0 upfront, you keep 70% of every sale.">
+<meta property="og:url" content="https://davlexh.github.io/">
+<meta property="og:image" content="https://davlexh.github.io/og.jpg">
+<meta property="og:image:type" content="image/jpeg">
+<meta property="og:image:width" content="1200">
+<meta property="og:image:height" content="630">
+<meta property="og:image:alt" content="Audience Engine: You built the audience. We build what they want to buy.">
+<meta name="twitter:card" content="summary_large_image">
+<meta name="twitter:title" content="Audience Engine">
+<meta name="twitter:description" content="You built the audience. We build what they want to buy. $0 upfront, you keep 70%.">
+<meta name="twitter:image" content="https://davlexh.github.io/og.jpg">
+<link rel="preconnect" href="https://fonts.googleapis.com"><link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Inter+Tight:wght@400;500;600;700&family=Barlow+Condensed:wght@500;600&family=IBM+Plex+Mono:wght@400;500&display=swap" rel="stylesheet">
+<style>
+:root{
+  --paper:#e2e1dc;--ink:#121211;--soft:#55534e;
+  --night:#131312;--nink:#e7e5de;--nsoft:#8c8981;
+  --sans:"Inter Tight",system-ui,sans-serif;--cond:"Barlow Condensed","Arial Narrow",sans-serif;--mono:"IBM Plex Mono",ui-monospace,monospace;
+  --ease:cubic-bezier(.2,.8,.2,1);--pad:clamp(16px,2.2vw,32px);
+  --fx:40vw;--fy:80px;--fw:56vw;--fh:70vh;
+  --bg:var(--night);--fg:var(--nink);--mu:var(--nsoft);
+}
+*,*::before,*::after{box-sizing:border-box}
+h1,h2,h3,p,dl,dd,ul{margin:0;padding:0}
+html{scroll-snap-type:y mandatory;-webkit-text-size-adjust:100%;background:var(--night);scrollbar-width:none}
+html::-webkit-scrollbar{display:none}
+body{margin:0;background:var(--bg);color:var(--fg);font:500 16px/1.45 var(--sans);letter-spacing:-.01em;transition:background-color .9s var(--ease),color .9s var(--ease);overscroll-behavior-y:none}
+body.light{--bg:var(--paper);--fg:var(--ink);--mu:var(--soft)}
+a{color:inherit;text-decoration:none}
+button{font:inherit;color:inherit;background:none;border:0;padding:0;cursor:pointer}
+:focus-visible{outline:2px solid currentColor;outline-offset:3px;border-radius:2px}
+.mono{font:400 11.5px/1.4 var(--mono);letter-spacing:.04em;text-transform:uppercase}
+.skip{position:fixed;left:-999px;top:8px;z-index:99;background:var(--paper);color:var(--ink);padding:8px 12px}.skip:focus{left:8px}
+
+/* atmosphere */
+.aura{position:fixed;inset:0;z-index:0;pointer-events:none;overflow:hidden;transition:opacity 1.1s var(--ease)}
+.aura i{position:absolute;border-radius:50%;filter:blur(90px);opacity:.55;will-change:transform}
+.aura .a1{width:52vw;height:52vw;left:-12vw;top:-18vw;background:#8d7bd6;animation:dr1 22s ease-in-out infinite alternate}
+.aura .a2{width:44vw;height:44vw;right:-10vw;top:6vw;background:#e7a98c;opacity:.4;animation:dr2 26s ease-in-out infinite alternate}
+.aura .a3{width:40vw;height:40vw;left:30vw;top:34vw;background:#7cc7b8;opacity:.32;animation:dr3 30s ease-in-out infinite alternate}
+.aura .spot{width:38vw;height:38vw;left:0;top:0;background:radial-gradient(circle,#fff 0,transparent 60%);opacity:.08;filter:blur(30px);transform:translate(-50%,-50%);animation:none}
+@keyframes dr1{to{transform:translate(18vw,14vw) scale(1.15)}}@keyframes dr2{to{transform:translate(-16vw,18vw) scale(.9)}}@keyframes dr3{to{transform:translate(-14vw,-20vw) scale(1.2)}}
+body.light .aura{opacity:.0}
+.ghost{position:fixed;z-index:0;left:-4vw;top:2vh;font:700 64vw/.8 var(--sans);letter-spacing:-.09em;color:currentColor;opacity:.035;pointer-events:none;user-select:none;transition:transform 1.4s var(--ease)}
+.grain{position:fixed;inset:-50%;z-index:70;pointer-events:none;opacity:.09;background-image:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='180' height='180'%3E%3Cfilter id='n'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='.85' numOctaves='3' stitchTiles='stitch'/%3E%3C/filter%3E%3Crect width='100%25' height='100%25' filter='url(%23n)'/%3E%3C/svg%3E");animation:grain 1.2s steps(5) infinite}
+@keyframes grain{0%{transform:translate(0,0)}20%{transform:translate(-3%,2%)}40%{transform:translate(2%,-3%)}60%{transform:translate(-2%,-1%)}80%{transform:translate(3%,3%)}100%{transform:translate(0,0)}}
+
+#stage{position:fixed;inset:0;z-index:1;transition:opacity .9s var(--ease);touch-action:pan-y}
+#stage canvas{display:block;width:100%;height:100%}
+body[data-s="4"] #stage,body[data-s="6"] #stage{opacity:0}
+
+/* header */
+.top{position:fixed;z-index:10;left:0;right:0;top:0;display:flex;align-items:center;justify-content:space-between;padding:14px var(--pad)}
+.logo{font:700 19px/1 var(--sans);letter-spacing:-.05em}
+.nav{display:flex;align-items:center;gap:18px}
+.nav .lnk{min-height:44px;display:inline-flex;align-items:center}
+.nav .lnk:hover{text-decoration:underline;text-underline-offset:3px}
+
+/* buttons */
+.btn{display:inline-flex;align-items:center;gap:12px;min-height:40px;padding:4px 4px 4px 12px;background:var(--fg);color:var(--bg);font:500 15px/1 var(--sans);border-radius:3px;white-space:nowrap;transition:background-color .9s var(--ease),color .9s var(--ease)}
+.btn .ar{position:relative;display:grid;place-items:center;width:30px;height:30px;border-radius:2px;background:rgba(127,127,127,.18);overflow:hidden}
+.btn .ar svg{width:12px;height:12px;transition:transform .45s var(--ease)}
+.btn .ar svg+svg{position:absolute;transform:translate(-160%,160%)}
+.btn:hover .ar svg:first-child{transform:translate(160%,-160%)}
+.btn:hover .ar svg+svg{transform:none}
+.btn.big{min-height:52px;font-size:18px;padding-left:16px}.btn.big .ar{width:40px;height:40px}
+
+/* the story column */
+main{position:relative;z-index:3}
+.slide{height:100vh;height:100svh;scroll-snap-align:start;scroll-snap-stop:always}
+.col{position:fixed;z-index:5;left:var(--pad);top:0;bottom:0;width:min(30vw,420px);display:flex;flex-direction:column;justify-content:center;pointer-events:none}
+.a{display:none;pointer-events:auto}
+.a.on{display:block}
+.lab{display:flex;justify-content:space-between;color:var(--mu);margin-bottom:22px;transition:color .9s var(--ease)}
+.a h1,.a h2{font:600 clamp(34px,3.6vw,56px)/.98 var(--sans);letter-spacing:-.045em;margin-bottom:22px;text-wrap:balance}
+.a p{max-width:40ch;margin-bottom:16px}
+.a p.mu{color:var(--mu)}
+.w{display:inline-block;overflow:hidden;vertical-align:top;padding-bottom:.08em;margin-bottom:-.08em}
+.w>span{display:inline-block;transform:translateY(105%);transition:transform .9s var(--ease)}
+.a.in .w>span{transform:none}
+.fade{opacity:0;transform:translateY(10px);transition:opacity .8s var(--ease),transform .8s var(--ease)}
+.a.in .fade{opacity:1;transform:none}
+.a.in .fade:nth-of-type(2){transition-delay:.12s}
+.more{display:none;margin:4px 0 14px;padding-top:14px;border-top:1px solid color-mix(in srgb,currentColor 18%,transparent)}
+.a.open .more{display:block}
+.tog{display:inline-flex;align-items:center;min-height:44px;color:var(--mu)}
+.tog:hover{color:var(--fg)}
+.terms{display:grid;grid-template-columns:auto 1fr;gap:6px 16px;margin:0 0 18px;font-size:15px}
+.terms dt{color:var(--mu)}
+.quotes{display:flex;flex-wrap:wrap;gap:6px;margin-bottom:12px}
+.quotes span{border:1px solid color-mix(in srgb,currentColor 25%,transparent);border-radius:16px 16px 16px 4px;padding:6px 12px;font-size:14px}
+.sig{margin:6px 0 18px}
+.sig b{display:block;font:600 22px/1.1 var(--sans);letter-spacing:-.03em}
+.sig span{color:var(--mu)}
+
+/* calculator */
+.calc label{display:flex;justify-content:space-between;color:var(--mu);margin-top:8px;font-size:14px}
+.calc label b{color:var(--fg);font-weight:500}
+.calc input{width:100%;accent-color:var(--ink);height:32px}
+.calc .out{display:flex;align-items:baseline;gap:10px;margin:8px 0 10px}
+.calc .out b{font:600 clamp(36px,4vw,48px)/1 var(--sans);letter-spacing:-.04em}
+.calc+p{font-size:13px}
+
+/* free-area visuals */
+.vis{position:fixed;z-index:2;left:var(--fx);top:var(--fy);width:var(--fw);height:var(--fh);display:flex;flex-direction:column;justify-content:center;pointer-events:none}
+.list{width:100%;font:600 min(7.4vh,92px,calc(var(--fw) / 9))/.9 var(--cond);text-transform:uppercase;letter-spacing:-.01em}
+.list li{list-style:none;display:grid;grid-template-columns:48px minmax(0,1.15fr) minmax(0,1fr);align-items:baseline;gap:0 24px;padding:.12em 0 .1em;border-bottom:1px solid color-mix(in srgb,currentColor 16%,transparent);opacity:0;transform:translateX(-14px);transition:opacity .7s var(--ease),transform .9s var(--ease)}
+.list li:first-child{border-top:1px solid color-mix(in srgb,currentColor 16%,transparent)}
+.list li small{font:400 11.5px/1 var(--mono);letter-spacing:.04em;opacity:.7;align-self:center}
+.list li b{font-weight:600}
+.list li em{font:500 15px/1.3 var(--sans);font-style:normal;letter-spacing:-.01em;text-transform:none;color:var(--mu);max-width:30ch;align-self:center}
+body[data-s="4"] .list li{opacity:1;transform:none}
+.list li:nth-child(2){transition-delay:.08s}.list li:nth-child(3){transition-delay:.16s}.list li:nth-child(4){transition-delay:.24s}.list li:nth-child(5){transition-delay:.32s}.list li:nth-child(6){transition-delay:.4s}
+body:not([data-s="4"]) .list li{transition-delay:0s}
+.cta{font:600 min(13vh,170px,calc(var(--fw) / 5.6))/.86 var(--cond);text-transform:uppercase;letter-spacing:-.01em}
+.cta span{display:block;opacity:0;transform:translateY(30px);transition:opacity .8s var(--ease),transform 1s var(--ease)}
+.cta span:nth-child(2){padding-left:1.1em}.cta span:nth-child(3){padding-left:.5em}.cta span:nth-child(4){padding-left:1.6em}
+body[data-s="6"] .cta span{opacity:1;transform:none}
+.cta span:nth-child(2){transition-delay:.08s}.cta span:nth-child(3){transition-delay:.16s}.cta span:nth-child(4){transition-delay:.24s}
+
+/* bottom bar */
+.bar{position:fixed;z-index:6;left:var(--pad);right:var(--pad);bottom:12px;display:flex;align-items:center;justify-content:space-between;pointer-events:none}
+.bar>*{pointer-events:auto}
+.prog{display:flex;gap:6px;align-items:center}
+.prog button{width:26px;height:44px;position:relative}
+.prog button::before{content:"";position:absolute;left:0;right:0;top:21px;height:2px;background:currentColor;opacity:.22;transition:opacity .4s}
+.prog button.on::before{opacity:1}
+.next{display:inline-flex;align-items:center;gap:12px;min-height:44px}
+.next .sq{display:grid;place-items:center;width:40px;height:40px;border-radius:3px;background:var(--fg);color:var(--bg);transition:background-color .9s var(--ease),color .9s var(--ease)}
+.next svg{transition:transform .6s var(--ease)}
+body[data-s="6"] .next svg{transform:rotate(180deg)}
+.hint{color:var(--mu)}
+
+/* FAQ overlay */
+.overlay{position:fixed;inset:0;z-index:40;background:var(--paper);color:var(--ink);display:none;overflow:auto;overscroll-behavior:contain}
+.overlay.on{display:block;animation:up .6s var(--ease)}
+@keyframes up{from{transform:translateY(24px);opacity:0}to{transform:none;opacity:1}}
+.ov{max-width:760px;margin:0 auto;padding:16px var(--pad) 64px}
+.ovh{display:flex;justify-content:space-between;align-items:center;margin-bottom:8vh}
+.ovh button{min-height:44px}
+.ov h2{font:600 clamp(40px,6vw,72px)/.95 var(--sans);letter-spacing:-.045em;margin-bottom:28px}
+details{border-top:1px solid rgba(18,18,17,.16)}
+details:last-of-type{border-bottom:1px solid rgba(18,18,17,.16)}
+summary{list-style:none;cursor:pointer;display:flex;justify-content:space-between;gap:16px;padding:18px 0;font-size:19px;letter-spacing:-.02em}
+summary::-webkit-details-marker{display:none}
+summary::after{content:"+";font:400 22px/1 var(--mono);transition:transform .4s var(--ease)}
+details[open] summary::after{transform:rotate(45deg)}
+details p{color:var(--soft);padding:0 0 20px;max-width:60ch}
+.ov .btn{margin-top:32px;background:var(--ink);color:var(--paper)}
+
+
+/* send-us-your-page form */
+.ask-open{display:inline-flex;align-items:center;min-height:44px;color:var(--mu);text-decoration:underline;text-underline-offset:4px;text-decoration-color:color-mix(in srgb,currentColor 35%,transparent)}
+.ask-open:hover{color:var(--fg)}
+.overlay .ask-open{color:var(--soft)}
+.ask-sub{color:var(--soft);max-width:44ch;margin:-12px 0 28px;font-size:17px}
+.fld{display:block;margin-bottom:18px}
+.fld span{display:block;color:var(--soft);margin-bottom:6px}
+.fld input,.fld select,.fld textarea{width:100%;font:500 17px/1.4 var(--sans);letter-spacing:-.01em;color:var(--ink);background:transparent;border:0;border-bottom:1px solid rgba(18,18,17,.3);border-radius:0;padding:10px 0;min-height:46px;-webkit-appearance:none;appearance:none}
+.fld select{background:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='12' height='8'%3E%3Cpath d='M1 1l5 5 5-5' fill='none' stroke='%23121211' stroke-width='1.5'/%3E%3C/svg%3E") no-repeat right 4px center}
+.fld textarea{resize:vertical;min-height:84px}
+.fld input:focus,.fld select:focus,.fld textarea:focus{outline:none;border-bottom-color:var(--ink)}
+.fld input::placeholder,.fld textarea::placeholder{color:rgba(18,18,17,.35)}
+.fld.bad input{border-bottom-color:#b3261e}
+.hp{position:absolute;left:-9999px;width:1px;height:1px;overflow:hidden}
+#askForm .btn{margin-top:10px}
+#askForm .btn[disabled]{opacity:.5}
+.ask-msg{margin-top:16px;min-height:1.4em;color:var(--soft)}
+.ask-msg.ok{color:var(--ink)}
+.ts{margin-top:12px}
+.ask-priv{margin-top:18px;font-size:13px;line-height:1.45;color:var(--soft);max-width:52ch}
+.ask-priv a{text-decoration:underline;text-underline-offset:3px}
+/* cursor */
+.cdot,.cring{position:fixed;left:0;top:0;z-index:90;pointer-events:none;opacity:0;transition:opacity .3s}
+.cdot{width:6px;height:6px;margin:-3px 0 0 -3px;border-radius:50%;background:#fff;mix-blend-mode:difference}
+.cring{width:38px;height:38px;border-radius:50%;border:1px solid rgba(255,255,255,.9);mix-blend-mode:difference;display:grid;place-items:center;transition:width .35s var(--ease),height .35s var(--ease),border-radius .35s,background .35s,opacity .3s}
+.cring b{font:500 10px/1 var(--mono);letter-spacing:.08em;text-transform:uppercase;color:#121211;opacity:0;transition:opacity .25s}
+.cur-on .cdot,.cur-on .cring{opacity:1}
+.cring.link{width:14px;height:14px;background:#fff}
+.cring.stuck{border-radius:4px;border-color:#fff;background:rgba(255,255,255,.08)}
+.cring.drag{width:76px;height:76px;mix-blend-mode:normal;border-color:transparent;background:linear-gradient(135deg,#f4f2ec,#d9d2f2 45%,#cfe9e2 75%,#f3dccf);box-shadow:0 10px 30px -10px rgba(0,0,0,.35)}
+.cring.drag b{opacity:1}
+html.has-cur,html.has-cur *{cursor:none!important}
+@media (hover:none),(pointer:coarse),(max-width:759px){.cdot,.cring{display:none}}
+
+/* laptop: the deal calculator is always open */
+#print{position:fixed;z-index:2;left:var(--fx);top:var(--fy);width:var(--fw);height:var(--fh);pointer-events:none;opacity:0;transition:opacity .8s var(--ease)}#print canvas{display:block;width:100%;height:100%}body[data-s="3"] #print{opacity:1}body.more-open #print{opacity:0}body[data-s="3"] #stage{opacity:0!important;pointer-events:none}
+@media (max-width:759px) and (max-height:620px){body[data-s="6"] #stage{opacity:0!important;pointer-events:none}}
+#echo{position:fixed;z-index:2;left:var(--fx);top:var(--fy);width:var(--fw);height:var(--fh);display:block;pointer-events:none;opacity:0;transition:opacity .8s var(--ease)}#echo canvas{display:block;width:100%;height:100%}body[data-s="0"] #echo{opacity:1}body.more-open #echo{opacity:0}body[data-s="0"] #stage{opacity:0!important;pointer-events:none}
+.a[data-i="5"] .more{display:block}.a[data-i="5"] .tog{display:none}
+@media (max-width:759px){body[data-s="5"] #stage{opacity:0!important;pointer-events:none}.a[data-i="5"] .more{margin-top:2px;padding-top:10px}.a[data-i="5"] .calc label{margin-top:4px}
+  
+  .a[data-i="0"] .lab{display:none}.a[data-i="0"] .btn.big{font-size:16px;min-height:48px}}
+/* phone */
+.m,.m-more,.m-tog{display:none!important}
+@media (max-width:759px){
+  /* phone experience: one short line per slide, more room for the 3D */
+  .d,.nav .btn,.ghost,#nlab,.lab span+span,.a[data-i="1"] .tog,.a[data-i="3"] .tog,.cta-w{display:none!important}
+  .m{display:block!important}.nav .m{display:inline-flex!important}.m-tog{display:inline-flex!important}
+  .a.open .m-more{display:block!important}
+  .a h1,.a h2{font-size:clamp(36px,10.6vw,46px);line-height:.96}
+  .a p{font-size:17px;line-height:1.35;color:var(--mu);max-width:30ch;margin-bottom:16px}
+  .sig{margin:0 0 14px}.sig b{font-size:18px}.sig span{font-size:14px}
+  body[data-s="6"] #stage{opacity:1}
+  body.more-open #stage,body.more-open .vis{opacity:0!important;pointer-events:none}
+  .aura i{opacity:.4}
+  .top{padding:calc(16px + env(safe-area-inset-top)) 20px 10px}
+  .nav{gap:12px}
+  .nav .btn{min-height:44px}.nav .btn .ar{width:36px;height:36px}
+  .col{left:20px;right:20px;width:auto;top:calc(116px + env(safe-area-inset-top));bottom:auto;display:block}
+  .lab{margin-bottom:18px}
+  .a h1,.a h2{font-size:clamp(32px,9vw,40px);margin-bottom:14px}
+  .a p{font-size:15.5px;margin-bottom:10px}
+  .btn{min-height:46px;font-size:16px}.btn .ar{width:36px;height:36px}
+  .a.open{max-height:calc(100svh - 150px);overflow:auto}
+  .grain{animation:none;opacity:.07}
+  .aura i{filter:blur(60px);width:120vw;height:120vw}.aura .a3{top:90vw}
+  .ghost{font-size:120vw;top:30vh}
+  .list{font-size:min(11vw,calc(var(--fh) / 6.8))}
+  .list li{grid-template-columns:34px 1fr;gap:0 8px}.list li em{display:none}
+  .cta{font-size:min(17vw,calc(var(--fh) / 3.9))}
+  .hint{display:none}
+  .bar{left:12px;right:12px;bottom:10px}
+  .prog{gap:0;margin-left:-11px}.prog button{width:44px}.prog button::before{left:11px;right:11px}
+  .next .sq{width:44px;height:44px}
+  .nav .lnk{min-width:44px;justify-content:center;padding:0 4px}
+}
+@media (prefers-reduced-motion:reduce){*,*::before,*::after{animation:none!important;transition:none!important}.w>span,.fade{transform:none!important;opacity:1!important}}
+</style>
 </head>
-<body>
-  <a class="skip" href="#main">Skip to content</a>
+<body data-s="0">
+<a class="skip" href="#col">Skip to content</a>
+<svg width="0" height="0" style="position:absolute" aria-hidden="true"><symbol id="arr" viewBox="0 0 12 12"><path d="M2 10 10 2M4 2h6v6" fill="none" stroke="currentColor" stroke-width="1.5"/></symbol></svg>
+<div class="aura" aria-hidden="true"><i class="a1"></i><i class="a2"></i><i class="a3"></i><i class="spot" id="spot"></i></div>
+<div class="ghost" id="ghost" aria-hidden="true">ae</div>
+<div id="stage" aria-hidden="true"></div>
 
-  <header class="top">
-    <nav aria-label="Main">
-      <a href="#work">Work</a>
-      <a href="#notes">Notes</a>
-      <a href="#contact">Contact</a>
-    </nav>
-  </header>
+<header class="top">
+  <a class="logo" href="#s0" data-go="0">audience engine</a>
+  <nav class="nav">
+    <button class="lnk mono" type="button" id="faqBtn" aria-haspopup="dialog">FAQ</button>
+    <a class="lnk mono m" href="https://ig.me/m/davld.hdez" target="_blank" rel="noopener">DM us &nearr;</a>
+    <a class="btn" href="https://ig.me/m/davld.hdez" target="_blank" rel="noopener">Message us<span class="ar"><svg><use href="#arr"/></svg><svg><use href="#arr"/></svg></span></a>
+  </nav>
+</header>
 
-  <main id="main">
-    <section class="hero" aria-labelledby="name">
-      <h1 id="name" class="wordmark" aria-label="davlexh">
-        <span>dav</span><span>lex</span><span>h</span>
-      </h1>
-      <p class="intro">
-        <!-- EDIT: one or two sentences about who you are and what you do. -->
-        I build things for the web and write down what I learn along the way.
-        This is where my projects, notes and contact details live.
-      </p>
-    </section>
+<div class="col" id="col" aria-live="polite">
+  <article class="a" data-i="0">
+    <div class="lab mono fade"><span>(Product partner for creators)</span><span>01 / 07</span></div>
+    <h1 class="split">You built the audience. We build what they want to buy.</h1>
+    <p class="fade d">Your followers are already asking to buy from you. We read what they keep asking for and build the product that fits them and your page.</p>
+    <p class="fade m">$0 upfront. You keep 70%.</p>
+    <div class="fade"><a class="btn big" href="https://ig.me/m/davld.hdez" target="_blank" rel="noopener"><span class="d">Message us on Instagram</span><span class="m">Message us</span><span class="ar"><svg><use href="#arr"/></svg><svg><use href="#arr"/></svg></span></a></div>
+  </article>
 
-    <section id="work" class="block" aria-labelledby="work-h">
-      <h2 id="work-h">Work</h2>
-      <!-- EDIT: replace these with your real projects. -->
-      <ul class="rows">
-        <li>
-          <a href="https://github.com/davlexh">
-            <span class="row-title">Project one</span>
-            <span class="row-desc">What it does, in one plain sentence.</span>
-            <span class="row-meta">2026</span>
-          </a>
-        </li>
-        <li>
-          <a href="https://github.com/davlexh">
-            <span class="row-title">Project two</span>
-            <span class="row-desc">The problem it solves and who it's for.</span>
-            <span class="row-meta">2025</span>
-          </a>
-        </li>
-        <li>
-          <a href="https://github.com/davlexh">
-            <span class="row-title">This website</span>
-            <span class="row-desc">Plain HTML and CSS, hosted on GitHub Pages.</span>
-            <span class="row-meta">2026</span>
-          </a>
-        </li>
-      </ul>
-    </section>
+  <article class="a" data-i="1">
+    <div class="lab mono fade"><span>(01) We listen</span><span>02 / 07</span></div>
+    <h2 class="split">Your comments already say what they'd pay for.</h2>
+    <p class="fade d">We go through your posts and comments and find what your followers keep asking for, even the requests you've missed.</p>
+    <p class="fade m">We find what your followers keep asking for, even the requests you've missed.</p>
+    <div class="more"><p class="mu">Most creators never answer those with a product. That's the trust you've earned, sitting in your comments with nowhere to go.</p></div>
+    <button class="tog mono fade" type="button">More +</button>
+  </article>
 
-    <section id="notes" class="block" aria-labelledby="notes-h">
-      <h2 id="notes-h">Notes</h2>
-      <!-- EDIT: link to posts here, or remove this section. -->
-      <p class="empty">Nothing published yet. The first note is on its way.</p>
-    </section>
+  <article class="a" data-i="2">
+    <div class="lab mono fade"><span>(02) We plan it</span><span>03 / 07</span></div>
+    <h2 class="split">One product, picked for your audience.</h2>
+    <p class="fade d">We choose the product your followers are most likely to buy, whether that's a guide, course, template pack or challenge, and price it right.</p>
+    <p class="fade m">The one your audience will actually buy, priced right.</p>
+  </article>
 
-    <section id="contact" class="block" aria-labelledby="contact-h">
-      <h2 id="contact-h">Contact</h2>
-      <div>
-        <p class="contact-lede">The quickest way to reach me is on GitHub.</p>
-        <ul class="links">
-          <li><a href="https://github.com/davlexh">GitHub</a></li>
-          <!-- EDIT: add more, e.g. <li><a href="mailto:you@example.com">Email</a></li> -->
-        </ul>
+  <article class="a" data-i="3">
+    <div class="lab mono fade"><span>(03) We build it</span><span>04 / 07</span></div>
+    <h2 class="split">Made to feel like you, not a template.</h2>
+    <p class="fade d">You send your know-how, examples and photos. We turn them into something polished enough to carry your name. You approve it before anything goes live.</p>
+    <p class="fade m">Your know-how and photos, your name on the cover. You approve it before it goes live.</p>
+    <div class="more"><p class="mu">Then it launches on Gumroad. You drop the link in your bio, and your share arrives automatically with every sale.</p></div>
+    <button class="tog mono fade" type="button">More +</button>
+  </article>
+
+  <article class="a" data-i="4">
+    <div class="lab mono fade"><span>(04) What we handle</span><span>05 / 07</span></div>
+    <h2 class="split">You keep posting. We handle the rest.</h2>
+    <p class="fade">Your name goes on the product, and we only get paid when it sells.</p>
+  </article>
+
+  <article class="a" data-i="5">
+    <div class="lab mono fade"><span>(05) The deal</span><span>06 / 07</span></div>
+    <h2 class="split">You keep 70% of every sale.</h2>
+    <p class="fade m">$0 upfront. Paid automatically. Leave anytime with 30 days' notice.</p>
+    <dl class="terms fade d"><dt>$0 upfront</dt><dd>We cover the cost of building it.</dd><dt>Paid automatically</dt><dd>Gumroad splits each sale and pays you directly.</dd><dt>Easy exit</dt><dd>Either side can walk away with 30 days' notice.</dd></dl>
+    <div class="more">
+      <div class="calc">
+        <label for="price">Product price <b id="pv">$24</b></label>
+        <input id="price" type="range" min="9" max="99" value="24">
+        <label for="sales">Sales in a month <b id="svv">50</b></label>
+        <input id="sales" type="range" min="5" max="300" step="5" value="50">
+        <div class="out"><b id="earn">$840</b><span class="mu">your 70% that month</span></div>
       </div>
-    </section>
-  </main>
+      <p class="mu">An illustration, not a forecast. Gumroad's fees (about 13%) come out of both shares. Sales vary by creator and audience.</p>
+    </div>
+    <button class="tog mono fade" type="button">Try the numbers +</button>
+  </article>
 
-  <footer class="foot">
-    <p>&copy; <span id="year">2026</span> davlexh</p>
-  </footer>
+  <article class="a" data-i="6">
+    <div class="lab mono fade"><span>(About)</span><span>07 / 07</span></div>
+    <h2 class="split">Send us a DM. We'll tell you straight.</h2>
+    <p class="fade d">I started Audience Engine after seeing creators with loyal audiences and nothing to offer when people asked, "Do you sell anything?"</p>
+    <div class="sig fade"><b>David A. Hernandez</b><span>Founder &amp; CEO, Audience Engine</span></div>
+    <div class="fade"><a class="btn big" href="https://ig.me/m/davld.hdez" target="_blank" rel="noopener">Message @davld.hdez<span class="ar"><svg><use href="#arr"/></svg><svg><use href="#arr"/></svg></span></a></div>
+    <button class="ask-open mono fade" type="button" aria-haspopup="dialog">Not on Instagram? Send us your page &rarr;</button>
+    <div class="more m-more"><p class="mu">I started Audience Engine after seeing creators with loyal audiences and nothing to offer when people asked, "Do you sell anything?"</p></div>
+    <button class="tog mono fade m-tog" type="button">Our story +</button>
+  </article>
+</div>
 
-  <script>
-    document.getElementById('year').textContent = new Date().getFullYear();
-  </script>
+<div id="echo" aria-hidden="true"><canvas></canvas></div>
+<div id="print" aria-hidden="true"><canvas></canvas></div>
+<div class="vis list-w" aria-hidden="true">
+  <ul class="list"><li><small>01</small><b>Research</b><em>What your followers keep asking for</em></li><li><small>02</small><b>Pricing</b><em>A price your audience will actually pay</em></li><li><small>03</small><b>Structure</b><em>Chapters, lessons or days, in the right order</em></li><li><small>04</small><b>Design</b><em>Your photos, your voice, your name on the cover</em></li><li><small>05</small><b>Store listing</b><em>The Gumroad page, the copy and the checkout</em></li><li><small>06</small><b>Launch</b><em>A link for your bio, with payouts set up</em></li></ul>
+</div>
+<div class="vis cta-w" aria-hidden="true">
+  <div class="cta"><span>Let's build</span><span>what your</span><span>audience</span><span>&rarr; wants</span></div>
+</div>
+
+<main>
+  <section class="slide" id="s0" aria-label="Intro"></section>
+  <section class="slide" id="s1" aria-label="We listen"></section>
+  <section class="slide" id="s2" aria-label="We plan it"></section>
+  <section class="slide" id="s3" aria-label="We build it"></section>
+  <section class="slide" id="s4" aria-label="What we handle"></section>
+  <section class="slide" id="s5" aria-label="The deal"></section>
+  <section class="slide" id="s6" aria-label="About"></section>
+</main>
+
+<div class="bar">
+  <div class="prog" id="prog" aria-label="Slides"></div>
+  <span class="hint mono" id="hint">Drag to turn</span>
+  <button class="next mono" id="next" type="button"><span id="nlab">Next</span><span class="sq"><svg width="14" height="14" viewBox="0 0 14 14" fill="none" stroke="currentColor" stroke-width="1.5"><path d="M7 2v10M3 8l4 4 4-4"/></svg></span></button>
+</div>
+
+<div class="overlay" id="faq" role="dialog" aria-modal="true" aria-labelledby="faqTitle">
+  <div class="ov">
+    <div class="ovh"><span class="logo">audience engine</span><button class="mono" type="button" id="faqClose">Close &times;</button></div>
+    <h2 id="faqTitle">Questions creators ask</h2>
+    <details><summary>Who is this for?</summary><p>Creators in any niche with roughly 10k to 100k followers and an audience that comments, asks questions and saves your posts. You don't have a product yet, or you've been putting one off, and you'd rather create than learn design, pricing and online stores.</p></details>
+    <details><summary>What does it cost me?</summary><p>Nothing. We cover the build. We earn 30% of sales, so we only win when you do.</p></details>
+    <details><summary>How do I get paid?</summary><p>The product is sold on Gumroad, and you're added as a collaborator. Gumroad splits every sale at checkout and pays your 70% to you directly, before platform fees.</p></details>
+    <details><summary>What do I need to give you?</summary><p>Your expertise: your know-how, examples, tips and your own photos. You send them by DM, and we handle the planning, writing structure, design and store listing.</p></details>
+    <details><summary>Will it look like me?</summary><p>Yes. Every product is designed around one creator, with your photos, your voice and your name on the cover. You approve it before anything goes live.</p></details>
+    <details><summary>What if I want to stop?</summary><p>Either side can end the partnership with 30 days' notice. The details are in a simple written agreement we both sign before we start.</p></details>
+    <a class="btn big" href="https://ig.me/m/davld.hdez" target="_blank" rel="noopener">Message us on Instagram<span class="ar"><svg><use href="#arr"/></svg><svg><use href="#arr"/></svg></span></a>
+    <button class="ask-open mono" type="button" style="margin-left:18px">Or send us your page &rarr;</button>
+    <p class="mono" style="margin-top:32px;color:var(--soft)">&copy; 2026 Audience Engine. All rights reserved. &middot; Products sold on Gumroad &middot; <a href="privacy.html" style="text-decoration:underline;text-underline-offset:3px">Privacy</a></p>
+  </div>
+</div>
+
+
+<div class="overlay" id="ask" role="dialog" aria-modal="true" aria-labelledby="askTitle">
+  <div class="ov">
+    <div class="ovh"><span class="logo">audience engine</span><button class="mono" type="button" id="askClose">Close &times;</button></div>
+    <h2 id="askTitle">Tell us about your page.</h2>
+    <p class="ask-sub">We'll take a look and tell you straight whether there's a product in it.</p>
+    <form id="askForm" novalidate>
+      <label class="fld"><span class="mono">Your Instagram or TikTok handle</span><input name="handle" required maxlength="60" autocomplete="off" autocapitalize="off" spellcheck="false" placeholder="@yourhandle"></label>
+      <label class="fld"><span class="mono">What you post about</span><input name="niche" required maxlength="120" placeholder="Home workouts, meal prep, film photography..."></label>
+      <label class="fld"><span class="mono">Followers</span>
+        <select name="followers"><option value="">Pick one</option><option>Under 10k</option><option>10k to 50k</option><option>50k to 100k</option><option>Over 100k</option></select></label>
+      <label class="fld"><span class="mono">Best way to reach you (optional)</span><input name="contact" maxlength="120" autocomplete="email" placeholder="Email or DM"></label>
+      <label class="fld"><span class="mono">Anything else (optional)</span><textarea name="note" rows="3" maxlength="800" placeholder="What your followers keep asking you for"></textarea></label>
+      <label class="hp" aria-hidden="true">Website<input name="website" tabindex="-1" autocomplete="off"></label>
+      <button class="btn big" type="submit" id="askSend">Send<span class="ar"><svg><use href="#arr"/></svg><svg><use href="#arr"/></svg></span></button>
+      <div id="ts" class="ts"></div>
+      <p class="ask-msg" id="askMsg" role="status"></p>
+      <p class="ask-priv">We only use this to reply to you. It goes to our team's Slack and nowhere else, and we'll delete it if you ask. <a href="privacy.html">Privacy</a></p>
+    </form>
+  </div>
+</div>
+<div class="grain" aria-hidden="true"></div>
+<div class="cdot" aria-hidden="true"></div><div class="cring" aria-hidden="true"><b>Drag</b></div>
+
+<script src="story.js"></script>
+<script src="echo.js" defer></script>
+<script src="print.js" defer></script>
+<script>
+(function(){
+  var N = 7, body = document.body, root = document.documentElement;
+  var LIGHT = [false, false, true, true, false, true, false];
+  var HAS3D = [false, true, true, false, false, innerWidth >= 760, innerWidth < 760 && innerHeight > 620];
+  var arts = [].slice.call(document.querySelectorAll('.a'));
+  var reduced = matchMedia('(prefers-reduced-motion: reduce)').matches;
+  var phone = function(){ return innerWidth < 760; };
+  var cur = -1;
+
+  // split headlines into masked words
+  [].forEach.call(document.querySelectorAll('.split'), function(h){
+    var words = h.textContent.trim().split(/\s+/);
+    h.innerHTML = words.map(function(w, i){ return '<span class="w"><span style="transition-delay:' + (0.05 + i * 0.045).toFixed(3) + 's">' + w + '</span></span>'; }).join(' ');
+  });
+
+  function frame(W, H){
+    if (W < 760) {
+      var a = arts[Math.max(cur, 0)], b = a && a.classList.contains('on') ? a.getBoundingClientRect().bottom : H * 0.45;
+      var top = Math.round(Math.min(b + 8, H - 250)), avail = H - top - 64;
+      var fh = Math.min(avail, (W - 16) * 1.05);
+      return { x: 8, y: Math.round(top + (avail - fh) * 0.3), w: W - 16, h: fh };
+    }
+    var pad = Math.min(32, Math.max(16, W * 0.022)); var x = pad + Math.min(W * 0.3, 420) + Math.max(80, W * 0.07); return { x: x, y: 70, w: W - x - 32, h: H - 140 };
+  }
+  function setVars(){
+    var f = frame(innerWidth, innerHeight);
+    root.style.setProperty('--fx', f.x + 'px'); root.style.setProperty('--fy', f.y + 'px');
+    root.style.setProperty('--fw', f.w + 'px'); root.style.setProperty('--fh', f.h + 'px');
+  }
+
+  var api = window.AEStory && AEStory.mountStory(document.getElementById('stage'), { frame: frame, reduced: reduced, phone: innerWidth < 760 });
+  if (api) setTimeout(function(){ if (!HAS3D[cur]) api.setVisible(false); }, 1000);
+
+  // progress ticks
+  var prog = document.getElementById('prog');
+  for (var k = 0; k < N; k++) { var b = document.createElement('button'); b.type = 'button'; b.setAttribute('aria-label', 'Go to slide ' + (k + 1)); b.dataset.go = k; prog.appendChild(b); }
+  var ticks = [].slice.call(prog.children);
+
+  function show(i){
+    if (i === cur) return; cur = i;
+    body.setAttribute('data-s', i);
+    body.classList.remove('more-open');
+    body.classList.toggle('light', LIGHT[i]);
+    arts.forEach(function(a){
+      var on = +a.dataset.i === i;
+      if (on) { a.classList.add('on'); a.classList.remove('in'); requestAnimationFrame(function(){ requestAnimationFrame(function(){ a.classList.add('in'); }); }); }
+      else { a.classList.remove('on', 'in', 'open'); var t = a.querySelector('.tog'); if (t) t.textContent = t.dataset.l || t.textContent; }
+    });
+    ticks.forEach(function(t, k){ t.classList.toggle('on', k === i); t.setAttribute('aria-current', k === i ? 'step' : 'false'); });
+    document.getElementById('nlab').textContent = i === N - 1 ? 'Back to top' : 'Next';
+    document.getElementById('hint').style.visibility = HAS3D[i] ? 'visible' : 'hidden';
+    document.getElementById('ghost').style.transform = 'translate(' + (-i * 2) + 'vw,' + (i % 2 ? 4 : 0) + 'vh)';
+    document.querySelector('meta[name=theme-color]').content = LIGHT[i] ? '#e2e1dc' : '#131312';
+    requestAnimationFrame(function(){ setVars(); if (api) api.reframe(); });
+    // stop drawing the 3D on slides that don't show it (saves battery), after it fades out
+    clearTimeout(visT);
+    if (api) { if (HAS3D[i]) api.setVisible(true); else visT = setTimeout(function(){ if (!HAS3D[cur] && api) api.setVisible(false); }, 1000); }
+  }
+  var visT = 0;
+  var s0 = document.getElementById('s0');
+  function slideH(){ return s0.offsetHeight || innerHeight; }
+  function onScroll(){
+    var p = scrollY / slideH();
+    if (api) api.setProgress(p);
+    show(Math.max(0, Math.min(N - 1, Math.round(p))));
+  }
+  addEventListener('scroll', onScroll, { passive: true });
+  addEventListener('resize', function(){ setVars(); });
+  onScroll(); setVars();
+
+  function go(i){ scrollTo({ top: i * slideH(), behavior: reduced ? 'auto' : 'smooth' }); }
+  document.getElementById('next').addEventListener('click', function(){ go(cur === N - 1 ? 0 : cur + 1); });
+  document.addEventListener('click', function(e){ var g = e.target.closest && e.target.closest('[data-go]'); if (g) { e.preventDefault(); go(+g.dataset.go); } });
+
+  // More toggles
+  [].forEach.call(document.querySelectorAll('.tog'), function(t){
+    t.dataset.l = t.textContent;
+    t.addEventListener('click', function(){
+      var a = t.closest('.a'), o = !a.classList.contains('open');
+      a.classList.toggle('open', o); body.classList.toggle('more-open', o); t.textContent = o ? 'Close ×' : t.dataset.l; t.setAttribute('aria-expanded', o);
+    });
+  });
+
+  // calculator
+  var price = document.getElementById('price'), sales = document.getElementById('sales');
+  function calc(){
+    document.getElementById('pv').textContent = '$' + price.value;
+    document.getElementById('svv').textContent = sales.value;
+    document.getElementById('earn').textContent = '$' + Math.round(price.value * sales.value * 0.7).toLocaleString('en-US');
+  }
+  price.addEventListener('input', calc); sales.addEventListener('input', calc); calc();
+
+  // FAQ
+  var faq = document.getElementById('faq'), faqBtn = document.getElementById('faqBtn');
+  function openFaq(o){ faq.classList.toggle('on', o); root.style.overflow = o ? 'hidden' : ''; (o ? document.getElementById('faqClose') : faqBtn).focus(); if (api) api.setVisible(!o && HAS3D[cur]); }
+  faqBtn.addEventListener('click', function(){ openFaq(true); });
+  document.getElementById('faqClose').addEventListener('click', function(){ openFaq(false); });
+  addEventListener('keydown', function(e){ if (e.key === 'Escape' && faq.classList.contains('on')) openFaq(false); });
+
+
+  // send-us-your-page form, delivered to Slack through the relay
+  var FORM_ENDPOINT = 'https://ae-form.davidhh0829.workers.dev'; // the Slack relay (Cloudflare Worker)
+  var TURNSTILE_SITEKEY = '0x4AAAAAAGrYRyMTUSJ8ooQy'; // Turnstile site key (public, safe to ship)
+  var tsToken = '', tsId = null, tsLoading = false;
+  function loadTurnstile(){
+    if (!TURNSTILE_SITEKEY || tsLoading) return; tsLoading = true;
+    window.onTurnstileLoad = function(){
+      tsId = turnstile.render('#ts', { sitekey: TURNSTILE_SITEKEY, theme: 'light', appearance: 'interaction-only',
+        callback: function(t){ tsToken = t; }, 'expired-callback': function(){ tsToken = ''; }, 'error-callback': function(){ tsToken = ''; } });
+    };
+    var sc = document.createElement('script');
+    sc.src = 'https://challenges.cloudflare.com/turnstile/v0/api.js?render=explicit&onload=onTurnstileLoad';
+    sc.async = true; document.head.appendChild(sc);
+  }
+  function resetTurnstile(){ tsToken = ''; if (window.turnstile && tsId !== null) turnstile.reset(tsId); }
+  var ask = document.getElementById('ask'), askForm = document.getElementById('askForm'), askMsg = document.getElementById('askMsg'), askSend = document.getElementById('askSend');
+  var lastOpener = null;
+  function openAsk(o, from){
+    if (o) { lastOpener = from || null; if (faq.classList.contains('on')) faq.classList.remove('on'); }
+    ask.classList.toggle('on', o); root.style.overflow = o ? 'hidden' : '';
+    if (api) api.setVisible(!o && HAS3D[cur]);
+    if (o) { loadTurnstile(); setTimeout(function(){ askForm.handle.focus(); }, 50); } else if (lastOpener) lastOpener.focus();
+  }
+  [].forEach.call(document.querySelectorAll('.ask-open'), function(b){ b.addEventListener('click', function(){ openAsk(true, b); }); });
+  document.getElementById('askClose').addEventListener('click', function(){ openAsk(false); });
+  addEventListener('keydown', function(e){ if (e.key === 'Escape' && ask.classList.contains('on')) openAsk(false); });
+  // keep Tab inside whichever pop-up is open
+  addEventListener('keydown', function(e){
+    if (e.key !== 'Tab') return;
+    var o = ask.classList.contains('on') ? ask : faq.classList.contains('on') ? faq : null; if (!o) return;
+    var f = [].filter.call(o.querySelectorAll('a[href],button:not([disabled]),input:not([type=hidden]):not([tabindex="-1"]),textarea,select,summary,iframe,[tabindex]:not([tabindex="-1"])'), function(el){ return el.offsetParent !== null && !el.closest('.hp'); });
+    if (!f.length) return;
+    var first = f[0], lastEl = f[f.length - 1];
+    if (!o.contains(document.activeElement)) { e.preventDefault(); first.focus(); }
+    else if (e.shiftKey && document.activeElement === first) { e.preventDefault(); lastEl.focus(); }
+    else if (!e.shiftKey && document.activeElement === lastEl) { e.preventDefault(); first.focus(); }
+  });
+  askForm.addEventListener('submit', function(e){
+    e.preventDefault();
+    var f = askForm, bad = false;
+    ['handle', 'niche'].forEach(function(n){ var ok = f[n].value.trim().length > 1; f[n].parentNode.classList.toggle('bad', !ok); if (!ok) bad = true; });
+    if (bad) { askMsg.className = 'ask-msg'; askMsg.textContent = 'Add your handle and what you post about.'; return; }
+    if (FORM_ENDPOINT && location.hostname !== 'davlexh.github.io') { askMsg.className = 'ask-msg'; askMsg.textContent = 'Preview only: the form sends messages from the live site.'; return; }
+    if (!FORM_ENDPOINT) { askMsg.className = 'ask-msg'; askMsg.textContent = 'This form isn\u2019t connected yet. DM us on Instagram at @davld.hdez for now.'; return; }
+    var data = { handle: f.handle.value.trim(), niche: f.niche.value.trim(), followers: f.followers.value, contact: f.contact.value.trim(), note: f.note.value.trim(), website: f.website.value, page: location.href, token: tsToken };
+    if (TURNSTILE_SITEKEY && !tsToken) { askMsg.className = 'ask-msg'; askMsg.textContent = 'One sec, we\u2019re checking you\u2019re not a bot. Try again in a moment.'; return; }
+    askSend.disabled = true; askMsg.className = 'ask-msg'; askMsg.textContent = 'Sending\u2026';
+    fetch(FORM_ENDPOINT, { method: 'POST', headers: { 'Content-Type': 'application/json' }, body: JSON.stringify(data) })
+      .then(function(r){ if (!r.ok) throw new Error(r.status); askMsg.className = 'ask-msg ok'; askMsg.textContent = 'Got it. We\u2019ll look at your page and get back to you.'; f.reset(); })
+      .catch(function(){ askMsg.className = 'ask-msg'; askMsg.textContent = 'That didn\u2019t send. Try again, or DM us on Instagram at @davld.hdez.'; })
+      .then(function(){ askSend.disabled = false; resetTurnstile(); });
+  });
+
+  // spotlight follows the pointer
+  var spot = document.getElementById('spot');
+  addEventListener('pointermove', function(e){ spot.style.transform = 'translate(' + (e.clientX - innerWidth * 0.19) + 'px,' + (e.clientY - innerWidth * 0.19) + 'px)'; }, { passive: true });
+
+  // cursor
+  if (matchMedia('(hover:hover) and (pointer:fine)').matches && innerWidth >= 760) {
+    root.classList.add('has-cur');
+    var dot = document.querySelector('.cdot'), ring = document.querySelector('.cring');
+    var x = -100, y = -100, rx = x, ry = y, mode = '', tgt = null, down = false, lt = 0;
+    addEventListener('pointermove', function(e){
+      x = e.clientX; y = e.clientY; body.classList.add('cur-on');
+      var t = e.target; tgt = null;
+      if ((tgt = t.closest('.btn,.next .sq'))) mode = 'stuck';
+      else if (t.closest('a,button,summary,label,input')) mode = 'link';
+      else if (!t.closest('.col,.overlay,.top,.bar') && HAS3D[cur] && api) {
+        var f = frame(innerWidth, innerHeight);
+        mode = (x > f.x && x < f.x + f.w && y > f.y && y < f.y + f.h) ? 'drag' : '';
+      } else mode = '';
+      ring.className = 'cring' + (mode ? ' ' + mode : '');
+      dot.style.visibility = (mode === 'stuck' || mode === 'drag') ? 'hidden' : '';
+    }, { passive: true });
+    document.addEventListener('mouseleave', function(){ body.classList.remove('cur-on'); });
+    addEventListener('pointerdown', function(){ down = true; }); addEventListener('pointerup', function(){ down = false; });
+    (function loop(now){
+      var tx = x, ty = y;
+      if (mode === 'stuck' && tgt) { var r = tgt.getBoundingClientRect(); tx = r.left + r.width / 2; ty = r.top + r.height / 2; ring.style.width = (r.width + 10) + 'px'; ring.style.height = (r.height + 10) + 'px'; }
+      else { ring.style.width = ''; ring.style.height = ''; }
+      var dt = Math.min(100, now - (lt || now)); lt = now;
+      var k = 1 - Math.pow(1 - (mode === 'stuck' ? 0.25 : 0.2), dt / 16.7);
+      rx += (tx - rx) * k; ry += (ty - ry) * k;
+      dot.style.transform = 'translate(' + x + 'px,' + y + 'px)';
+      ring.style.transform = 'translate(' + rx + 'px,' + ry + 'px) translate(-50%,-50%) scale(' + (down ? 0.85 : 1) + ')';
+      requestAnimationFrame(loop);
+    })(performance.now());
+  }
+})();
+</script>
 </body>
 </html>
