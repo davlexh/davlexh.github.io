@@ -74,7 +74,7 @@
       var p = Math.max(0, Math.min(1, (e - arc.d) / 1.1));
       if (p <= 0) return;
       p = 1 - Math.pow(1 - p, 3);
-      var a1 = arc.a0 + (arc.a1 - arc.a0) * p, steps = Math.max(8, ((a1 - arc.a0) * 30) | 0);
+      var a1 = arc.a0 + (arc.a1 - arc.a0) * p, steps = Math.max(8, ((a1 - arc.a0) * (W > 600 ? 30 : 16)) | 0);
       g.strokeStyle = 'rgba(27,27,29,' + (0.45 + arc.k * 0.35) + ')';
       g.beginPath();
       for (var s = 0; s <= steps; s++) {

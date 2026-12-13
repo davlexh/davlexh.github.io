@@ -229,7 +229,9 @@ html.has-cur,html.has-cur *{cursor:none!important}
   .btn{min-height:46px;font-size:16px}.btn .ar{width:36px;height:36px}
   .a.open{max-height:calc(100svh - 150px);overflow:auto}
   .grain{animation:none;opacity:.07}
-  .aura i{filter:blur(60px);width:120vw;height:120vw}.aura .a3{top:90vw}
+  .aura i{filter:none;width:120vw;height:120vw}.aura .a3{top:90vw}
+  /* phones: soft gradients look the same as blurred circles but cost far less to animate */
+  .aura .a1{background:radial-gradient(circle,#8d7bd6 0,rgba(141,123,214,.6) 40%,rgba(141,123,214,0) 72%)}.aura .a2{background:radial-gradient(circle,#e7a98c 0,rgba(231,169,140,.6) 40%,rgba(231,169,140,0) 72%)}.aura .a3{background:radial-gradient(circle,#7cc7b8 0,rgba(124,199,184,.6) 40%,rgba(124,199,184,0) 72%)}.aura .spot{display:none}
   .ghost{font-size:120vw;top:30vh}
   .list{font-size:min(11vw,calc(var(--fh) / 6.8))}
   .list li{grid-template-columns:34px 1fr;gap:0 8px}.list li em{display:none}
