@@ -182,7 +182,7 @@ details p{color:var(--soft);padding:0 0 20px;max-width:60ch}
 #askForm .btn[disabled]{opacity:.5}
 .ask-msg{margin-top:16px;min-height:1.4em;color:var(--soft)}
 .ask-msg.ok{color:var(--ink)}
-.ts{margin-top:12px}
+.ts{margin:0 0 14px}
 .ask-priv{margin-top:18px;font-size:13px;line-height:1.45;color:var(--soft);max-width:52ch}
 .ask-priv a{text-decoration:underline;text-underline-offset:3px}
 /* cursor */
@@ -386,8 +386,8 @@ html.has-cur,html.has-cur *{cursor:none!important}
       <label class="fld"><span class="mono">Best way to reach you (optional)</span><input name="contact" maxlength="120" autocomplete="email" placeholder="Email or DM"></label>
       <label class="fld"><span class="mono">Anything else (optional)</span><textarea name="note" rows="3" maxlength="800" placeholder="What your followers keep asking you for"></textarea></label>
       <label class="hp" aria-hidden="true">Website<input name="website" tabindex="-1" autocomplete="off"></label>
-      <button class="btn big" type="submit" id="askSend">Send<span class="ar"><svg><use href="#arr"/></svg><svg><use href="#arr"/></svg></span></button>
       <div id="ts" class="ts"></div>
+      <button class="btn big" type="submit" id="askSend">Send<span class="ar"><svg><use href="#arr"/></svg><svg><use href="#arr"/></svg></span></button>
       <p class="ask-msg" id="askMsg" role="status"></p>
       <p class="ask-priv">We only use this to reply to you. It goes to our team's Slack and nowhere else, and we'll delete it if you ask. <a href="privacy.html">Privacy</a></p>
     </form>
@@ -503,12 +503,15 @@ html.has-cur,html.has-cur *{cursor:none!important}
   // send-us-your-page form, delivered to Slack through the relay
   var FORM_ENDPOINT = 'https://ae-form.davidhh0829.workers.dev'; // the Slack relay (Cloudflare Worker)
   var TURNSTILE_SITEKEY = '0x4AAAAAAGrYRyMTUSJ8ooQy'; // Turnstile site key (public, safe to ship)
-  var tsToken = '', tsId = null, tsLoading = false;
+  var tsToken = '', tsId = null, tsLoading = false, tsPending = false;
   function loadTurnstile(){
     if (!TURNSTILE_SITEKEY || tsLoading) return; tsLoading = true;
     window.onTurnstileLoad = function(){
       tsId = turnstile.render('#ts', { sitekey: TURNSTILE_SITEKEY, theme: 'light', appearance: 'interaction-only',
-        callback: function(t){ tsToken = t; }, 'expired-callback': function(){ tsToken = ''; }, 'error-callback': function(){ tsToken = ''; } });
+        callback: function(t){ tsToken = t; if (tsPending) { tsPending = false; askForm.requestSubmit ? askForm.requestSubmit() : askForm.dispatchEvent(new Event('submit', { cancelable: true })); } },
+        'before-interactive-callback': function(){ askMsg.className = 'ask-msg'; askMsg.textContent = 'Tick \u201cVerify you are human\u201d above, then we\u2019ll send it.'; },
+        'expired-callback': function(){ tsToken = ''; }, 'timeout-callback': function(){ tsToken = ''; resetTurnstile(); },
+        'error-callback': function(){ tsToken = ''; if (tsPending) { askMsg.className = 'ask-msg'; askMsg.textContent = 'The bot check didn\u2019t load. Refresh the page and try again, or DM us on Instagram at @davld.hdez.'; } } });
     };
     var sc = document.createElement('script');
     sc.src = 'https://challenges.cloudflare.com/turnstile/v0/api.js?render=explicit&onload=onTurnstileLoad';
@@ -545,7 +548,7 @@ html.has-cur,html.has-cur *{cursor:none!important}
     if (FORM_ENDPOINT && location.hostname !== 'davlexh.github.io') { askMsg.className = 'ask-msg'; askMsg.textContent = 'Preview only: the form sends messages from the live site.'; return; }
     if (!FORM_ENDPOINT) { askMsg.className = 'ask-msg'; askMsg.textContent = 'This form isn\u2019t connected yet. DM us on Instagram at @davld.hdez for now.'; return; }
     var data = { handle: f.handle.value.trim(), niche: f.niche.value.trim(), followers: f.followers.value, contact: f.contact.value.trim(), note: f.note.value.trim(), website: f.website.value, page: location.href, token: tsToken };
-    if (TURNSTILE_SITEKEY && !tsToken) { askMsg.className = 'ask-msg'; askMsg.textContent = 'One sec, we\u2019re checking you\u2019re not a bot. Try again in a moment.'; return; }
+    if (TURNSTILE_SITEKEY && !tsToken) { tsPending = true; loadTurnstile(); askMsg.className = 'ask-msg'; askMsg.textContent = 'Checking you\u2019re not a bot\u2026 If a \u201cVerify you are human\u201d box shows up above, tick it and we\u2019ll send it.'; return; }
     askSend.disabled = true; askMsg.className = 'ask-msg'; askMsg.textContent = 'Sending\u2026';
     fetch(FORM_ENDPOINT, { method: 'POST', headers: { 'Content-Type': 'application/json' }, body: JSON.stringify(data) })
       .then(function(r){ if (!r.ok) throw new Error(r.status); askMsg.className = 'ask-msg ok'; askMsg.textContent = 'Got it. We\u2019ll look at your page and get back to you.'; f.reset(); })
