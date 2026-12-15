@@ -151,7 +151,8 @@ body[data-s="6"] .cta span{opacity:1;transform:none}
 .next svg{transition:transform .6s var(--ease)}
 body[data-s="6"] .next svg{transform:rotate(180deg)}
 .hint{color:var(--mu);position:absolute;left:0}
-.prog{display:none!important}.bar{justify-content:center}#nlab{display:none}.next .sq{width:48px;height:48px;border-radius:50%}
+.bar{justify-content:center}
+@media (min-width:760px){.next{display:none}}
 
 /* FAQ overlay */
 .overlay{position:fixed;inset:0;z-index:40;background:var(--paper);color:var(--ink);display:none;overflow:auto;overscroll-behavior:contain}
