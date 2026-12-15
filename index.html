@@ -66,7 +66,13 @@ body[data-s="4"] #stage,body[data-s="6"] #stage{opacity:0}
 
 /* header */
 .top{position:fixed;z-index:10;left:0;right:0;top:0;display:flex;align-items:center;justify-content:space-between;padding:14px var(--pad)}
-.logo{font:700 19px/1 var(--sans);letter-spacing:-.05em}
+.logo{font:700 19px/1 var(--sans);letter-spacing:-.05em;display:inline-flex;align-items:center;gap:9px;min-height:44px;white-space:nowrap}
+@media (max-width:380px){.logo{font-size:16px;gap:7px}.logo .mk{width:22px;height:22px}.nav{gap:12px}}
+.logo .mk{width:26px;height:26px;flex:none;overflow:visible}
+.logo .mk .sq{fill:var(--fg);transition:fill .9s var(--ease),opacity .9s var(--ease)}
+.logo .mk .st{fill:var(--bg);transition:fill .9s var(--ease)}
+.logo .mk .nd{fill:#E7A98C}
+body.light .logo .mk .sq{opacity:0}body.light .logo .mk .st{fill:var(--fg)}
 .nav{display:flex;align-items:center;gap:18px}
 .nav .lnk{min-height:44px;display:inline-flex;align-items:center}
 .nav .lnk:hover{text-decoration:underline;text-underline-offset:3px}
@@ -218,7 +224,7 @@ html.has-cur,html.has-cur *{cursor:none!important}
   .cta{font-size:min(17vw,calc(var(--fh) / 3.9))}
   .hint{display:none}
   .bar{left:16px;right:16px;bottom:calc(16px + env(safe-area-inset-bottom) + var(--vvb,0px))}
-  .prog{gap:0;margin-left:-14px}.prog button{width:40px}
+  .prog{display:none}.bar{justify-content:center}
   .next .sq{width:44px;height:44px;border-radius:50%}
   .nav .lnk{min-width:44px;justify-content:center;padding:0 4px}
 }
@@ -233,7 +239,7 @@ html.has-cur,html.has-cur *{cursor:none!important}
 <div id="stage" aria-hidden="true"></div>
 
 <header class="top">
-  <a class="logo" href="#s0" data-go="0">audience engine</a>
+  <a class="logo" href="#s0" data-go="0" aria-label="Audience Engine, back to start"><svg class="mk" viewBox="0 0 255 255" aria-hidden="true"><rect class="sq" width="255" height="255" rx="57.4"/><path class="st" d="M127.5 49.3C133.6 111.23 143.77 121.4 205.7 127.5 143.77 133.6 133.6 143.77 127.5 205.7 121.4 143.77 111.23 133.6 49.3 127.5 111.23 121.4 121.4 111.23 127.5 49.3Z"/><circle class="nd" cx="183.6" cy="71.4" r="11"/></svg><span>audience engine</span></a>
   <nav class="nav">
     <button class="lnk mono" type="button" id="faqBtn" aria-haspopup="dialog">FAQ</button>
     <a class="lnk mono m" href="https://ig.me/m/davld.hdez" target="_blank" rel="noopener">DM us &nearr;</a>
