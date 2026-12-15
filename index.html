@@ -180,6 +180,7 @@ html.has-cur,html.has-cur *{cursor:none!important}
 /* laptop: the deal calculator is always open */
 #print{position:fixed;z-index:2;left:var(--fx);top:var(--fy);width:var(--fw);height:var(--fh);pointer-events:none;opacity:0;transition:opacity .8s var(--ease)}#print canvas{display:block;width:100%;height:100%}body[data-s="3"] #print{opacity:1}body.more-open #print{opacity:0}body[data-s="3"] #stage{opacity:0!important;pointer-events:none}
 @media (max-width:759px) and (max-height:620px){body[data-s="6"] #stage{opacity:0!important;pointer-events:none}}
+@media (max-width:759px) and (max-height:700px){.a[data-i="5"] h2{font-size:30px;margin-bottom:8px}.a[data-i="5"] .lab{margin-bottom:10px}.a[data-i="5"] .calc input{height:26px}.a[data-i="5"] .calc label{margin-top:2px}.a[data-i="5"] .calc .out{margin:4px 0 6px}.a[data-i="5"] .calc .out b{font-size:32px}.a[data-i="5"] .calc+p{font-size:12px;line-height:1.35;margin-bottom:0}.a[data-i="5"] .more{margin-bottom:0}}
 #echo{position:fixed;z-index:2;left:var(--fx);top:var(--fy);width:var(--fw);height:var(--fh);display:block;pointer-events:none;opacity:0;transition:opacity .8s var(--ease)}#echo canvas{display:block;width:100%;height:100%}body[data-s="0"] #echo{opacity:1}body.more-open #echo{opacity:0}body[data-s="0"] #stage{opacity:0!important;pointer-events:none}
 .a[data-i="5"] .more{display:block}.a[data-i="5"] .tog{display:none}
 @media (max-width:759px){body[data-s="5"] #stage{opacity:0!important;pointer-events:none}.a[data-i="5"] .more{margin-top:2px;padding-top:10px}.a[data-i="5"] .calc label{margin-top:4px}
@@ -375,7 +376,9 @@ html.has-cur,html.has-cur *{cursor:none!important}
   function frame(W, H){
     if (W < 760) {
       var a = arts[Math.max(cur, 0)], b = a && a.classList.contains('on') ? a.getBoundingClientRect().bottom : H * 0.45;
-      var top = Math.round(Math.min(b + 8, H - 250)), avail = H - top - 64;
+      var bar = document.querySelector('.bar'), barTop = bar ? bar.getBoundingClientRect().top : H - 64;
+      // keep a clear strip above the dots and arrow
+      var top = Math.round(Math.min(b + 8, H - 250)), avail = Math.max(160, barTop - 28 - top);
       var fh = Math.min(avail, (W - 16) * 1.05);
       return { x: 8, y: Math.round(top + (avail - fh) * 0.3), w: W - 16, h: fh };
     }
@@ -417,7 +420,7 @@ html.has-cur,html.has-cur *{cursor:none!important}
   }
   var visT = 0;
   // in-app browsers (Instagram) can cover the bottom of the page with a toolbar; lift the bar above it
-  if (window.visualViewport) { var vvFix = function(){ var v = visualViewport, gap = Math.max(0, Math.round(innerHeight - v.height - v.offsetTop)); root.style.setProperty('--vvb', (gap < 200 ? gap : 0) + 'px'); }; visualViewport.addEventListener('resize', vvFix); visualViewport.addEventListener('scroll', vvFix); vvFix(); }
+  if (window.visualViewport) { var vvFix = function(){ var v = visualViewport, gap = Math.max(0, Math.round(innerHeight - v.height - v.offsetTop)); root.style.setProperty('--vvb', (gap < 200 ? gap : 0) + 'px'); setVars(); }; visualViewport.addEventListener('resize', vvFix); visualViewport.addEventListener('scroll', vvFix); vvFix(); }
   var s0 = document.getElementById('s0');
   function slideH(){ return s0.offsetHeight || innerHeight; }
   function onScroll(){

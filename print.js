@@ -43,7 +43,7 @@
     g.setTransform(dpr, 0, 0, dpr, 0, 0);
     sc = W > 600 ? 1.2 : 1;
     cx = W / 2; cy = H * 0.5;
-    R = Math.min(W * (W > 600 ? 0.22 : 0.26), H * 0.38);
+    R = Math.min(W * (W > 600 ? 0.22 : 0.24), H * (W > 600 ? 0.38 : 0.33));
     build();
   }
   function label(txt, x, y, ax, ay, a) {
