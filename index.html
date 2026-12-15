@@ -137,9 +137,9 @@ body[data-s="6"] .cta span{opacity:1;transform:none}
 .bar{position:fixed;z-index:6;left:var(--pad);right:var(--pad);bottom:12px;display:flex;align-items:center;justify-content:space-between;pointer-events:none}
 .bar>*{pointer-events:auto}
 .prog{display:flex;gap:6px;align-items:center}
-.prog button{width:26px;height:44px;position:relative}
-.prog button::before{content:"";position:absolute;left:0;right:0;top:21px;height:2px;background:currentColor;opacity:.22;transition:opacity .4s}
-.prog button.on::before{opacity:1}
+.prog button{width:22px;height:44px;position:relative}
+.prog button::before{content:"";position:absolute;left:50%;top:50%;width:7px;height:7px;margin:-3.5px 0 0 -3.5px;border-radius:50%;background:currentColor;opacity:.25;transition:opacity .4s,transform .4s var(--ease),box-shadow .4s}
+.prog button.on::before{opacity:1;transform:scale(1.3);box-shadow:0 0 6px 1px color-mix(in srgb,currentColor 60%,transparent),0 0 16px 3px rgba(176,160,255,.55)}
 .next{display:inline-flex;align-items:center;gap:12px;min-height:44px}
 .next .sq{display:grid;place-items:center;width:40px;height:40px;border-radius:3px;background:var(--fg);color:var(--bg);transition:background-color .9s var(--ease),color .9s var(--ease)}
 .next svg{transition:transform .6s var(--ease)}
@@ -216,9 +216,9 @@ html.has-cur,html.has-cur *{cursor:none!important}
   .list li{grid-template-columns:34px 1fr;gap:0 8px}.list li em{display:none}
   .cta{font-size:min(17vw,calc(var(--fh) / 3.9))}
   .hint{display:none}
-  .bar{left:12px;right:12px;bottom:10px}
-  .prog{gap:0;margin-left:-11px}.prog button{width:44px}.prog button::before{left:11px;right:11px}
-  .next .sq{width:44px;height:44px}
+  .bar{left:16px;right:16px;bottom:calc(16px + env(safe-area-inset-bottom) + var(--vvb,0px))}
+  .prog{gap:0;margin-left:-14px}.prog button{width:40px}
+  .next .sq{width:44px;height:44px;border-radius:50%}
   .nav .lnk{min-width:44px;justify-content:center;padding:0 4px}
 }
 @media (prefers-reduced-motion:reduce){*,*::before,*::after{animation:none!important;transition:none!important}.w>span,.fade{transform:none!important;opacity:1!important}}
@@ -416,6 +416,8 @@ html.has-cur,html.has-cur *{cursor:none!important}
     if (api) { if (HAS3D[i]) api.setVisible(true); else visT = setTimeout(function(){ if (!HAS3D[cur] && api) api.setVisible(false); }, 1000); }
   }
   var visT = 0;
+  // in-app browsers (Instagram) can cover the bottom of the page with a toolbar; lift the bar above it
+  if (window.visualViewport) { var vvFix = function(){ var v = visualViewport, gap = Math.max(0, Math.round(innerHeight - v.height - v.offsetTop)); root.style.setProperty('--vvb', (gap < 200 ? gap : 0) + 'px'); }; visualViewport.addEventListener('resize', vvFix); visualViewport.addEventListener('scroll', vvFix); vvFix(); }
   var s0 = document.getElementById('s0');
   function slideH(){ return s0.offsetHeight || innerHeight; }
   function onScroll(){
